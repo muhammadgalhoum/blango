@@ -1,0 +1,26 @@
+Hello {{ user.get_full_name|default:user.email }},
+
+Thank you for registering for Blango!
+
+Your account has been created successfully, but it must be activated before you can log in.
+
+Activation Details
+------------------
+User: {{ user.email }}
+Activation Key: {{ activation_key }}
+Activation Expires In: {{ expiration_days }} day{{ expiration_days|pluralize }}
+
+To activate your account, visit the following link:
+
+{{ scheme }}://{{ request.get_host }}{% url "django_registration_activate" activation_key %}
+
+Request Information
+-------------------
+Site: {{ site }}
+Host: {{ request.get_host }}
+Scheme: {{ scheme }}
+
+If you did not create this account, you can safely ignore this email.
+
+Thank you,
+The Blango Team

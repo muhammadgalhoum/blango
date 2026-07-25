@@ -59,10 +59,10 @@ class Dev(Configuration):
       'django.middleware.security.SecurityMiddleware',
       'django.contrib.sessions.middleware.SessionMiddleware',
       'django.middleware.common.CommonMiddleware',
-      # 'django.middleware.csrf.CsrfViewMiddleware',
+      'django.middleware.csrf.CsrfViewMiddleware',
       'django.contrib.auth.middleware.AuthenticationMiddleware',
       'django.contrib.messages.middleware.MessageMiddleware',
-      # 'django.middleware.clickjacking.XFrameOptionsMiddleware',
+      'django.middleware.clickjacking.XFrameOptionsMiddleware',
   ]
 
   ROOT_URLCONF = 'blango.urls'
@@ -153,6 +153,12 @@ class Dev(Configuration):
   DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
   CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
   CRISPY_TEMPLATE_PACK = "bootstrap5"
+
+  EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+  # settings for django_registration
+  ACCOUNT_ACTIVATION_DAYS = 7
+  REGISTRATION_OPEN = True
 
   # Django Debug Toolbar settings
   INTERNAL_IPS = ["192.168.11.136"]
